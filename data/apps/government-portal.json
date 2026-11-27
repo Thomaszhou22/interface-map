@@ -1,0 +1,13 @@
+{
+  "id": "government-portal", "name": "政务/申报系统（通用模式）", "aliases": ["政务", "申报", "个税", "社保", "政务服务网"],
+  "category": "legacy-system", "risk": "risky",
+  "interfaces": {
+    "api": { "available": false, "detail": "个别省份有企业申报接口，个人侧基本无" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["实名+短信验证", "CA 证书环节", "IE 兼容模式残留"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["身份验证强绑定人工（短信/人脸/CA）", "错误申报有法律后果"],
+  "task_routing": { "default": [], "exceptions": [] },
+  "notes": "risk=risky：agent 可辅助填表（读文件生成草稿），最终提交环节必须人工",
+  "last_verified": "2026-11-27", "source": "community"
+}

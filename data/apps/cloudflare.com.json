@@ -1,0 +1,15 @@
+{
+  "id": "cloudflare.com", "name": "Cloudflare", "aliases": ["cloudflare", "cf"],
+  "category": "web-platform", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "REST API v4 + GraphQL analytics" },
+    "mcp": { "available": true, "quality": "partial" },
+    "cli": { "available": true, "quality": "excellent", "detail": "wrangler（Workers 部署）；flarectl" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["仪表盘重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "api"], "exceptions": [] },
+  "notes": "Workers/KV/R2 全链路可 CLI 化",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

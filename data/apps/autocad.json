@@ -1,0 +1,17 @@
+{
+  "id": "autocad", "name": "AutoCAD", "aliases": ["cad", "autocad"],
+  "category": "desktop-app", "risk": "normal",
+  "interfaces": {
+    "api": { "available": false },
+    "cli": { "available": false },
+    "script": { "available": true, "quality": "excellent", "detail": "AutoLISP / .NET API / COM（Windows）/ 脚本 SCR 文件批处理" },
+    "dom": { "available": false },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["script", "gui"], "exceptions": [
+    { "task_type": "bulk-batch", "use": ["script"], "why": "批量改图层/出图走 LISP 脚本" }
+  ] },
+  "notes": "『看似纯 GUI 实则脚本面极强』的桌面软件代表，30 年的 LISP 生态",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

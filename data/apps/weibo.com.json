@@ -1,0 +1,15 @@
+{
+  "id": "weibo.com", "name": "微博", "aliases": ["微博", "weibo"],
+  "category": "web-platform", "risk": "sensitive",
+  "interfaces": {
+    "api": { "available": true, "quality": "partial", "detail": "开放平台 API（需应用审核）；m.weibo.cn 半官方接口社区维护" },
+    "dom": { "available": true, "quality": "good", "constraints": ["登录墙", "发布频率限制"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["未审核应用 API 权限极少"],
+  "task_routing": { "default": ["api", "dom"], "exceptions": [
+    { "task_type": "content-publish", "use": ["dom"], "why": "个人号发微博走登录态网页" }
+  ] },
+  "notes": "读热搜/时间线可走半官方接口；发布走浏览器",
+  "last_verified": "2026-11-27", "source": "community"
+}

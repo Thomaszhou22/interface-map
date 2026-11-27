@@ -1,0 +1,16 @@
+{
+  "id": "obsidian.md", "name": "Obsidian", "aliases": ["obsidian", "笔记库"],
+  "category": "desktop-app", "risk": "normal",
+  "interfaces": {
+    "file": { "available": true, "quality": "excellent", "detail": "纯 Markdown 文件夹（vault），直接读写" },
+    "script": { "available": true, "quality": "good", "detail": "官方插件 API + URI scheme" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["Electron 应用"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["file"], "exceptions": [
+    { "task_type": "visual-layout", "use": ["gui"], "why": "主题/视图效果需 GUI 截图确认" }
+  ] },
+  "notes": "file-first 典范：它本质是个文件夹，编辑笔记=改文件",
+  "last_verified": "2026-11-27", "source": "hands-on"
+}

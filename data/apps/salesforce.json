@@ -1,0 +1,17 @@
+{
+  "id": "salesforce", "name": "Salesforce", "aliases": ["sf", "salesforce", "sfdc"],
+  "category": "web-platform", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "REST/SOAP/Bulk API；Metadata API 管配置" },
+    "cli": { "available": true, "quality": "excellent", "detail": "sf CLI（原 sfdx，元数据部署/数据导入导出）" },
+    "mcp": { "available": true, "quality": "partial" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["Lightning UI 重 JS，DOM 脆弱"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["API 版本随 release 演进"],
+  "task_routing": { "default": ["cli", "api"], "exceptions": [
+    { "task_type": "visual-layout", "use": ["gui"], "why": "页面布局编辑器（Drag&Drop）无 API 等价物" }
+  ] },
+  "notes": "经典企业 SaaS：admin 日常操作 sf CLI 全覆盖",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

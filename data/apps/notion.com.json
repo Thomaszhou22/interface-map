@@ -1,0 +1,16 @@
+{
+  "id": "notion.com", "name": "Notion", "aliases": ["notion"],
+  "category": "web-platform", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "官方 REST API（页面/数据库/块），integration token" },
+    "mcp": { "available": true, "quality": "good", "detail": "官方 Notion MCP server" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["重 JS 应用，DOM 脆弱"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["api", "mcp"], "exceptions": [
+    { "task_type": "visual-layout", "use": ["gui"], "why": "拖拽式排版在 API 上无对应操作" }
+  ] },
+  "notes": "读写走 API/MCP；视觉排版走 GUI",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

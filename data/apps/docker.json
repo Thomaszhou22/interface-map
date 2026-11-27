@@ -1,0 +1,14 @@
+{
+  "id": "docker", "name": "Docker / 容器引擎", "aliases": ["docker", "容器", "containerd"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "docker CLI 全功能覆盖" },
+    "api": { "available": true, "quality": "good", "detail": "Docker Engine REST API（unix socket）" },
+    "dom": { "available": false },
+    "gui": { "available": false }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "api"], "exceptions": [] },
+  "notes": "纯后端工具：CLI 即全部",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

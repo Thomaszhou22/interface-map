@@ -1,0 +1,14 @@
+{
+  "id": "taobao.com", "name": "淘宝/天猫（商家与买家侧）", "aliases": ["淘宝", "taobao", "天猫"],
+  "category": "web-platform", "risk": "sensitive",
+  "interfaces": {
+    "api": { "available": true, "quality": "good", "detail": "淘宝开放平台（商家侧 TOP 接口，需应用授权）；买家侧无公开 API" },
+    "cli": { "available": false },
+    "dom": { "available": true, "quality": "poor", "constraints": ["强反爬（滑块/设备指纹）", "登录墙"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["买家侧自动化属灰色地带，风控严格"],
+  "task_routing": { "default": ["api"], "exceptions": [] },
+  "notes": "商家侧开放平台接口完善；买家侧查单/比价建议人工或半自动",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

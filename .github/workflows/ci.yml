@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 3 * * 1'   # 每周一 03:00 UTC 保鲜扫描
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: 结构校验
+        run: node scripts/validate.mjs
+      - name: 路由器冒烟
+        run: |
+          node router/router.mjs github.com "merge pr" > /dev/null
+          node router/router.mjs web-frontend "调整配色" > /dev/null
+          node router/router.mjs github.com "merge pr" --type structured-edit > /dev/null
+          echo "router smoke OK"
+
+  staleness:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: 生成保鲜报告并按需开 issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/stale-check.mjs > stale-report.md
+          cat stale-report.md
+          if grep -q "过期条目: 0" stale-report.md; then
+            echo "全部新鲜，无需 issue"
+            exit 0
+          fi
+          # 已有未关闭的保鲜 issue 则不重复开
+          EXISTING=$(gh issue list --label data-stale --state open --json number --jq 'length')
+          if [ "$EXISTING" != "0" ]; then
+            echo "已有 open 的保鲜 issue，跳过"
+            exit 0
+          fi
+          gh issue create \
+            --title "🍅 数据保鲜提醒：有过期条目需要核实" \
+            --body-file stale-report.md \
+            --label data-stale

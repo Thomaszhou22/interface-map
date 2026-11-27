@@ -1,0 +1,14 @@
+{
+  "id": "telegram.org", "name": "Telegram", "aliases": ["telegram", "tg", "电报"],
+  "category": "web-platform", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "Bot API（发消息/建频道/管理群），HTTP+webhook；MTProto（客户端级，社区库）" },
+    "mcp": { "available": true, "quality": "partial" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["网页版有风控"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["Bot 需 @BotFather 建 token"],
+  "task_routing": { "default": ["api"], "exceptions": [] },
+  "notes": "Bot API 是消息平台自动化的教科书案例",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

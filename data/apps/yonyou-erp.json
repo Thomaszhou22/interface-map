@@ -1,0 +1,16 @@
+{
+  "id": "yonyou-erp", "name": "用友 ERP（U8/NC）", "aliases": ["用友", "yonyou", "U8", "NC"],
+  "category": "legacy-system", "risk": "sensitive",
+  "interfaces": {
+    "api": { "available": true, "quality": "partial", "detail": "NC 有 OpenAPI（企业内）；U8 多走 COM 组件（U8API）" },
+    "script": { "available": true, "quality": "partial", "detail": "Windows COM 自动化（VBScript/Python win32com）" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["C/S 或老 IE 客户端", "会话脆弱"] },
+    "gui": { "available": true, "detail": "无障碍树缺失时纯像素兜底" }
+  },
+  "constraints": ["单据类操作有锁与并发问题", "版本差异大"],
+  "task_routing": { "default": ["api", "script", "gui"], "exceptions": [
+    { "task_type": "bulk-batch", "use": ["script"], "why": "批量导单走 COM/U8API 比界面快几个数量级" }
+  ] },
+  "notes": "老 ERP 代表：先问实施顾问有没有 API/组件通道，别直接上界面自动化",
+  "last_verified": "2026-11-27", "source": "community"
+}

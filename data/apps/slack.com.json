@@ -1,0 +1,15 @@
+{
+  "id": "slack.com", "name": "Slack", "aliases": ["slack"],
+  "category": "web-platform", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "Web API + Events/Bolt SDK，bot token" },
+    "mcp": { "available": true, "quality": "good", "detail": "官方 Slack MCP" },
+    "cli": { "available": false },
+    "dom": { "available": true, "quality": "poor", "constraints": ["Electron 应用，DOM 基本不可用"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["api", "mcp"], "exceptions": [] },
+  "notes": "发消息/频道管理全走 API",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

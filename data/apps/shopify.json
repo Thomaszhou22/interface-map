@@ -1,0 +1,14 @@
+{
+  "id": "shopify", "name": "Shopify", "aliases": ["shopify"],
+  "category": "web-platform", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "Admin GraphQL API，自定义 app token" },
+    "cli": { "available": true, "quality": "good", "detail": "Shopify CLI（主题开发/App 开发）" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["后台重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["GraphQL 速率按点数计"],
+  "task_routing": { "default": ["api", "cli"], "exceptions": [] },
+  "notes": "电商 SaaS 的 API-first 代表",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

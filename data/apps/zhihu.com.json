@@ -1,0 +1,15 @@
+{
+  "id": "zhihu.com", "name": "知乎", "aliases": ["知乎", "zhihu"],
+  "category": "web-platform", "risk": "sensitive",
+  "interfaces": {
+    "api": { "available": true, "quality": "partial", "detail": "官方 API 仅开放给机构号；Web 端抓包接口（x-zse 签名）社区维护" },
+    "dom": { "available": true, "quality": "good", "constraints": ["登录墙"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["签名算法随版本变化"],
+  "task_routing": { "default": ["dom"], "exceptions": [
+    { "task_type": "data-retrieval", "use": ["api", "dom"], "why": "读取可试半官方接口，发布走网页" }
+  ] },
+  "notes": "读内容搜索页无需登录；写操作走登录态浏览器",
+  "last_verified": "2026-11-27", "source": "community"
+}

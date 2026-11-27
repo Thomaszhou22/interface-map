@@ -1,0 +1,13 @@
+{
+  "id": "xiaohongshu", "name": "小红书", "aliases": ["红书", "xhs", "小红书"],
+  "category": "web-platform", "risk": "sensitive",
+  "interfaces": {
+    "api": { "available": false, "detail": "无公开 API（仅合作机构内部接口）" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["无公开 API", "极强反爬（行为指纹/频率）"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["自动发帖/抓取风控极严，易封号"],
+  "task_routing": { "default": ["dom", "gui"], "exceptions": [] },
+  "notes": "事实上的 GUI-only 平台；批量操作强烈不建议自动化",
+  "last_verified": "2026-11-27", "source": "community"
+}

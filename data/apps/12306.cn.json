@@ -1,0 +1,15 @@
+{
+  "id": "12306.cn", "name": "12306 铁路购票", "aliases": ["12306", "火车票"],
+  "category": "web-platform", "risk": "sensitive",
+  "interfaces": {
+    "api": { "available": true, "quality": "partial", "detail": "App/官网同源接口（查询友好）；下单需登录+验证码" },
+    "dom": { "available": true, "quality": "good", "constraints": ["登录墙", "图形验证码", "风控严格"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["查询接口相对宽松；购票强验证码+风控"],
+  "task_routing": { "default": ["api", "dom"], "exceptions": [
+    { "task_type": "structured-edit", "use": ["dom", "gui"], "why": "购票下单流程有验证码环节，留人工或半自动" }
+  ] },
+  "notes": "查票走接口很稳；抢票类自动化请用官方候补",
+  "last_verified": "2026-11-27", "source": "community"
+}

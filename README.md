@@ -38,6 +38,9 @@ node router/router.mjs github.com "merge the pull request"
 node router/router.mjs web-frontend "调整首页 hero 区域的布局和配色"
 node router/router.mjs wechat-mp "发布一篇文章"
 
+# 推荐：调用方 LLM 自行判断任务性质，显式传 task_type（关键词只做兑底）
+node router/router.mjs web-frontend "调整配色" --type visual-layout
+
 # 作为模块
 import { route } from './router/router.mjs'
 const r = route('figma.com', '把标题图层和按钮左对齐')
@@ -85,9 +88,10 @@ node mcp/server.mjs   # stdio JSON-RPC，暴露 lookup_app / route 两个工具
 
 ## 现状与依据
 
-- 覆盖 12 个种子应用（每类路由模式各至少一个代表）
+- 覆盖 **36 个种子条目**：国内平台（淘宝/抖音/小红书/知乎/微博/12306）、API 标杆（Stripe/Cloudflare/Shopify/Salesforce）、桌面软件（Photoshop/AutoCAD/Excel/Obsidian）、行业与政务（用友/政务申报）、移动端（Android/iOS）及通用模式（web-frontend/教务/网银）
+- **CI 保障**：每次 PR 跑结构校验 + 路由冒烟；每周一自动扫描过期条目并开 issue 催更新
 - 设计依据：aster 的 "terminal first, pixels last"、HybridCUA（arXiv 2609.38008）的任务级模态分布、GUI vs CLI 匹配基准（arXiv 2606.24551）、CUA-Universe（arXiv 2609.05374）
-- 数据 **众包维护**：每条记录带 `last_verified` 日期，过期条目会被路由结果标记提醒
+- 新贡献者从 [ONBOARDING.md](ONBOARDING.md) 开始，5 分钟上手
 
 ## 贡献
 

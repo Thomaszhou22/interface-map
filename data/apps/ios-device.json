@@ -1,0 +1,14 @@
+{
+  "id": "ios-device", "name": "iOS 设备（通用模式）", "aliases": ["ios", "iphone", "苹果手机"],
+  "category": "device", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "partial", "detail": "libimobiledevice/idevicesyslog；Xcode 工具链（需 Mac）" },
+    "script": { "available": true, "quality": "partial", "detail": "XCUITest（需签名与开发者账号）" },
+    "dom": { "available": false },
+    "gui": { "available": true, "detail": "本质仍需 UI 自动化框架，像素兜底" }
+  },
+  "constraints": ["非越狱设备自动化通道远窄于 Android"],
+  "task_routing": { "default": ["cli", "script"], "exceptions": [] },
+  "notes": "iOS 是『接口面收窄』的对照组：沙箱设计使自动化受限",
+  "last_verified": "2026-11-27", "source": "community"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "kubernetes", "name": "Kubernetes", "aliases": ["k8s", "kubernetes"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "kubectl（声明式/命令式全覆盖）" },
+    "api": { "available": true, "quality": "excellent", "detail": "REST + 协议级 API（一切皆资源）" },
+    "dom": { "available": false },
+    "gui": { "available": true, "detail": "Dashboard 可选，非必需" }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "api"], "exceptions": [] },
+  "notes": "声明式系统：kubectl + YAML 是正道",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

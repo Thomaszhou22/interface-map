@@ -69,14 +69,16 @@ function daysSince(dateStr) {
 
 /**
  * 核心路由：route('github.com', 'merge the pull request')
- * 返回 { app, task_type, recommendation|chain, fallback, notes }
+ * route(app, task, taskType?) — 调用方可显式传 task_type（推荐：LLM 自己判断任务性质），
+ * 不传时退回关键词分类。返回 { app, task_type, recommendation|chain, fallback, notes }
  */
-export function route(appQuery, task) {
+export function route(appQuery, task, taskType) {
   const app = resolveApp(appQuery);
   if (!app) {
     return { error: `app not found: ${appQuery}`, known_apps: APPS.map((a) => a.id) };
   }
-  const tt = classifyTask(task);
+  const tt =
+    (taskType && TASK_TYPES.find((t) => t.id === taskType)) || classifyTask(task);
   const result = { app: app.id, task_type: tt.id, task_type_name: tt.name };
 
   // risky 条目直接建议人工
@@ -125,13 +127,19 @@ export function route(appQuery, task) {
 /* ---------- CLI ---------- */
 const argv = process.argv.slice(2);
 if (argv.length >= 1 && argv[0] !== '--module') {
-  const [appQ, ...taskWords] = argv;
-  if (argv[0] === 'list') {
-    console.log(APPS.map((a) => `${a.id.padEnd(20)} ${a.name}`).join('\n'));
+  // 支持 --type <task_type> 显式指定任务类型（由调用方 LLM 判断）
+  let typeFlag = null;
+  const args = [];
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--type' && argv[i + 1]) { typeFlag = argv[i + 1]; i++; }
+    else args.push(argv[i]);
+  }
+  const [appQ, ...taskWords] = args;
+  if (appQ === 'list') {
+    console.log(APPS.map((a) => `${a.id.padEnd(22)} ${a.name}`).join('\n'));
   } else if (!taskWords.length) {
-    const r = route(appQ, '');
-    console.log(JSON.stringify(r, null, 2));
+    console.log(JSON.stringify(route(appQ, ''), null, 2));
   } else {
-    console.log(JSON.stringify(route(appQ, taskWords.join(' ')), null, 2));
+    console.log(JSON.stringify(route(appQ, taskWords.join(' '), typeFlag), null, 2));
   }
 }

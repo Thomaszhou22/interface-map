@@ -1,0 +1,17 @@
+{
+  "id": "excel", "name": "Microsoft Excel / WPS 表格", "aliases": ["excel", "表格", "wps"],
+  "category": "desktop-app", "risk": "normal",
+  "interfaces": {
+    "file": { "available": true, "quality": "excellent", "detail": "xlsx 是压缩 XML：openpyxl/SheetJS 直接读写" },
+    "cli": { "available": false },
+    "script": { "available": true, "quality": "excellent", "detail": "VBA / Office COM 自动化 / Excel JS API" },
+    "dom": { "available": false },
+    "gui": { "available": true }
+  },
+  "constraints": ["公式跨引用复杂时直接改 XML 有风险"],
+  "task_routing": { "default": ["file", "script"], "exceptions": [
+    { "task_type": "visual-layout", "use": ["gui", "script"], "why": "图表配色/打印排版 GUI 直改 + 截图验证" }
+  ] },
+  "notes": "数据读改 90% 场景 openpyxl 就够；别用 GUI 自动化点单元格",
+  "last_verified": "2026-11-27", "source": "hands-on"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "android-device", "name": "Android 设备（通用模式）", "aliases": ["android", "安卓", "adb"],
+  "category": "device", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "adb（安装/输入/截图/文件/日志全覆盖）" },
+    "script": { "available": true, "quality": "good", "detail": "UI Automator / uiautomator2（无障碍树操作）" },
+    "dom": { "available": false },
+    "gui": { "available": true, "detail": "scrcpy 投屏 + adb tap/swipe" }
+  },
+  "constraints": ["设备需开 USB 调试/无线调试"],
+  "task_routing": { "default": ["cli", "script"], "exceptions": [
+    { "task_type": "visual-layout", "use": ["script", "gui"], "why": "界面视觉检查走截图 + 控件树结合" }
+  ] },
+  "notes": "移动端自动化首选通道：adb + uiautomator2；纯坐标点击是最后手段",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

@@ -28,12 +28,16 @@ const TOOLS = [
   },
   {
     name: 'route',
-    description: '二维路由：给定软件和自然语言任务描述，返回推荐接口链（结构化优先、GUI 兜底、视觉任务截图验证）、兜底方案与风险提示',
+    description: '二维路由：给定软件和自然语言任务描述，返回推荐接口链（结构化优先、GUI 兜底、视觉任务截图验证）、兜底方案与风险提示。推荐调用方自行判断任务性质并显式传 task_type，不传则退回关键词分类',
     inputSchema: {
       type: 'object',
       properties: {
         app: { type: 'string', description: 'app id 或名称/别名' },
         task: { type: 'string', description: '任务描述，如 "合并 PR" / "调整首页配色" / "发布一篇文章"' },
+        task_type: {
+          type: 'string',
+          description: '任务类型 id（可选，调用方 LLM 判断后显式传入更准）：structured-edit / bulk-batch / visual-layout / visual-verify / login-gated / data-retrieval / legacy-desktop / content-publish',
+        },
       },
       required: ['app', 'task'],
     },
@@ -49,7 +53,7 @@ function handleToolCall(name, args) {
     return { content: [{ type: 'text', text: JSON.stringify(app, null, 2) }] };
   }
   if (name === 'route') {
-    const r = route(args.app, args.task);
+    const r = route(args.app, args.task, args.task_type);
     const text = r.error ? JSON.stringify(r) : JSON.stringify(r, null, 2);
     return { content: [{ type: 'text', text }] };
   }

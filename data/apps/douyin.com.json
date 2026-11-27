@@ -1,0 +1,15 @@
+{
+  "id": "douyin.com", "name": "抖音（创作者平台）", "aliases": ["抖音", "tiktok cn", "douyin"],
+  "category": "web-platform", "risk": "sensitive",
+  "interfaces": {
+    "api": { "available": true, "quality": "partial", "detail": "抖音开放平台（视频发布/数据，需企业认证应用）" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["登录墙（扫码）", "强风控"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["个人创作者无 API 通道，只有网页创作者中心"],
+  "task_routing": { "default": ["api"], "exceptions": [
+    { "task_type": "content-publish", "use": ["api", "dom"], "why": "有开放平台应用走 API；个人号走登录态浏览器" }
+  ] },
+  "notes": "企业号优先开放平台；个人号浏览器自动化需控频",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}
