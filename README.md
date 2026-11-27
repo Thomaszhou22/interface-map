@@ -11,18 +11,22 @@
 
 > **结构化优先（API/MCP/CLI → 脚本面 → DOM），GUI 兜底；视觉类任务反向优先（GUI/截图循环）。**
 
-## 核心设计：二维路由
+## 核心设计：三维路由
 
-路由不是一维的"有没有 CLI"。两个轴缺一不可：
+路由不是一维的“有没有 CLI”。三个轴缺一不可：
 
 ```
         轴①：软件的接口清单（注册表数据 data/apps/）
              API？ MCP？ CLI？ 脚本面？ DOM？ 只有 GUI？登录墙？
-                     
+
         轴②：任务的性质（启发式规则 data/task-types.json）
              结构化编辑？ 批量？ 视觉布局调整？ 视觉验证？ 登录墙内操作？
 
-        路由 = 轴②给出该任务类型的偏好序，轴①过滤出实际可用的面
+        轴③：执行 agent 的能力声明（caps 参数，可选）
+             你自己会执行哪些接口？（无 GUI 的 agent 也能用 headless 截图做视觉验证）
+
+        路由 = 轴②给偏好序 → 轴①过滤出软件实际可用的面 → 轴③过滤出 agent 执行得了的面
+        全都做不了时返回 capability_gap（缺什么能力 + 补齐建议，如“插 Playwright MCP 获得 dom/截图”）
 ```
 
 **轴②存在的理由（关键洞察）**：同一个软件上不同任务的最优接口完全不同——
@@ -40,6 +44,9 @@ node router/router.mjs wechat-mp "发布一篇文章"
 
 # 推荐：调用方 LLM 自行判断任务性质，显式传 task_type（关键词只做兑底）
 node router/router.mjs web-frontend "调整配色" --type visual-layout
+
+# 声明 agent 自己可执行的接口（轴③）：链会按能力过滤，缺能力时返回 capability_gap
+node router/router.mjs xiaohongshu "发布笔记" --caps cli,api
 
 # 作为模块
 import { route } from './router/router.mjs'

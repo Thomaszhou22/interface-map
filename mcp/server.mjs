@@ -38,6 +38,11 @@ const TOOLS = [
           type: 'string',
           description: '任务类型 id（可选，调用方 LLM 判断后显式传入更准）：structured-edit / bulk-batch / visual-layout / visual-verify / login-gated / data-retrieval / legacy-desktop / content-publish',
         },
+        caps: {
+          type: 'array',
+          items: { type: 'string' },
+          description: '调用方可执行的接口列表（轴③，可选，如 ["cli","api","dom","file","script","mcp"]）。传入后链会按能力过滤；全都不具备时返回 capability_gap 与补齐建议',
+        },
       },
       required: ['app', 'task'],
     },
@@ -53,7 +58,7 @@ function handleToolCall(name, args) {
     return { content: [{ type: 'text', text: JSON.stringify(app, null, 2) }] };
   }
   if (name === 'route') {
-    const r = route(args.app, args.task, args.task_type);
+    const r = route(args.app, args.task, args.task_type, args.caps);
     const text = r.error ? JSON.stringify(r) : JSON.stringify(r, null, 2);
     return { content: [{ type: 'text', text }] };
   }

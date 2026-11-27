@@ -69,10 +69,11 @@ function daysSince(dateStr) {
 
 /**
  * 核心路由：route('github.com', 'merge the pull request')
- * route(app, task, taskType?) — 调用方可显式传 task_type（推荐：LLM 自己判断任务性质），
- * 不传时退回关键词分类。返回 { app, task_type, recommendation|chain, fallback, notes }
+ * route(app, task, taskType?, caps?) — 调用方可显式传 task_type（LLM 自己判断），
+ * 并声明自己的可执行接口 caps（如 ['cli','api','dom']）：路由会按能力过滤链，
+ * 全都做不了时返回 capability_gap。返回 { app, task_type, recommendation|chain, capability_gap?, notes }
  */
-export function route(appQuery, task, taskType) {
+export function route(appQuery, task, taskType, caps) {
   const app = resolveApp(appQuery);
   if (!app) {
     return { error: `app not found: ${appQuery}`, known_apps: APPS.map((a) => a.id) };
@@ -112,6 +113,23 @@ export function route(appQuery, task, taskType) {
     result.why = '该任务类型的偏好接口在此 app 上均不可用';
     return result;
   }
+  // 轴③：按 agent 能力声明过滤（caps = 调用方可执行的接口列表）
+  if (Array.isArray(caps) && caps.length) {
+    const capSet = new Set(caps.map((c) => String(c).toLowerCase()));
+    const filtered = chain.filter((c) => capSet.has(c.interface));
+    if (filtered.length === 0) {
+      result.capability_gap = [...new Set(chain.map((c) => c.interface))];
+      result.recommendation = 'acquire-capability-or-delegate';
+      result.why = '你的能力声明中没有该任务需要的任何接口';
+      result.suggestion =
+        '接入对应能力（如 Playwright MCP 获得 dom/截图）或委托有该能力的执行者/人工';
+      return result; // chain 保留在 result 里供参考
+    }
+    if (filtered.length < chain.length) {
+      result.chain = filtered;
+      result.chain_note = `已按 agent 能力(${[...capSet].join(',')})过滤，隐去不可执行的接口`;
+    }
+  }
   if (tt.verify === 'screenshot') {
     result.verify = 'screenshot';
     result.verify_note = '视觉类任务：每轮修改后必须截图验证效果，否则等于没改';
@@ -128,10 +146,13 @@ export function route(appQuery, task, taskType) {
 const argv = process.argv.slice(2);
 if (argv.length >= 1 && argv[0] !== '--module') {
   // 支持 --type <task_type> 显式指定任务类型（由调用方 LLM 判断）
+  // 支持 --caps cli,api,dom 声明 agent 可执行接口（轴③）
   let typeFlag = null;
+  let capsFlag = null;
   const args = [];
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--type' && argv[i + 1]) { typeFlag = argv[i + 1]; i++; }
+    else if (argv[i] === '--caps' && argv[i + 1]) { capsFlag = argv[i + 1].split(',').map(s => s.trim()).filter(Boolean); i++; }
     else args.push(argv[i]);
   }
   const [appQ, ...taskWords] = args;
@@ -140,6 +161,6 @@ if (argv.length >= 1 && argv[0] !== '--module') {
   } else if (!taskWords.length) {
     console.log(JSON.stringify(route(appQ, ''), null, 2));
   } else {
-    console.log(JSON.stringify(route(appQ, taskWords.join(' '), typeFlag), null, 2));
+    console.log(JSON.stringify(route(appQ, taskWords.join(' '), typeFlag, capsFlag), null, 2));
   }
 }
