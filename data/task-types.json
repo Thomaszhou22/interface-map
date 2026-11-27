@@ -1,0 +1,62 @@
+{
+  "$comment": "轴②：任务类型启发式。keywords 用于把自然语言任务描述归类；prefer 是该任务类型的接口偏好序（会被 app 的实际接口面过滤）。",
+  "task_types": [
+    {
+      "id": "structured-edit",
+      "name": "结构化编辑",
+      "keywords": ["merge", "commit", "deploy", "rename", "update", "edit", "create", "delete", "修改", "合并", "提交", "部署", "更新", "创建", "删除"],
+      "prefer": ["api", "mcp", "cli", "file", "script", "dom"],
+      "why": "结构化面语义精确、可验证、token 成本低"
+    },
+    {
+      "id": "bulk-batch",
+      "name": "批量操作",
+      "keywords": ["batch", "bulk", "all files", "批量", "全部", "迁移", "migrate"],
+      "prefer": ["cli", "script", "file", "api"],
+      "why": "一条命令替代上百次点击；GUI 批量操作既慢又脆"
+    },
+    {
+      "id": "visual-layout",
+      "name": "视觉布局调整",
+      "keywords": ["layout", "align", "color", "配色", "布局", "对齐", "样式", "间距", "居中", "resize", "UI", "ui", "前端", "frontend"],
+      "prefer": ["file", "dom", "script", "api", "gui"],
+      "verify": "screenshot",
+      "why": "编辑尽量走结构化面（改代码/DOM/API 参数），但每轮必须截图验证——看不见效果的视觉修改等于没改"
+    },
+    {
+      "id": "visual-verify",
+      "name": "视觉验证/审查",
+      "keywords": ["review", "diff", "looks", "check visually", "审查", "看一眼", "截图", "确认显示", "验证效果"],
+      "prefer": ["dom", "gui"],
+      "why": "需要视觉上下文的判断（diff 审查、页面效果）只有 DOM/截图能提供"
+    },
+    {
+      "id": "login-gated",
+      "name": "登录墙内操作",
+      "keywords": ["publish", "后台", "登录", "账号", "post article", "发布", "publish article", "dashboard"],
+      "prefer": ["dom", "api"],
+      "why": "优先用持久化浏览器 profile 复用登录态走 DOM；有官方 API 的用 API"
+    },
+    {
+      "id": "data-retrieval",
+      "name": "数据读取",
+      "keywords": ["fetch", "get", "list", "search", "读取", "查询", "导出", "export", "抓取"],
+      "prefer": ["api", "cli", "dom"],
+      "why": "读取优先结构化面；DOM 兜底注意反爬"
+    },
+    {
+      "id": "legacy-desktop",
+      "name": "老旧桌面软件操作",
+      "keywords": ["ERP", "用友", "金蝶", "教务", "老系统", "legacy", "客户端"],
+      "prefer": ["script", "gui"],
+      "why": "先探测脚本面（AppleScript/COM/UXP），真没有才 GUI；GUI 优先无障碍树其次像素"
+    },
+    {
+      "id": "content-publish",
+      "name": "内容发布",
+      "keywords": ["发布", "发布文章", "推送", "send", "notify", "群发"],
+      "prefer": ["api", "mcp", "dom"],
+      "why": "发布类操作通常有 API（Bot/webhook）；没有才走登录态浏览器"
+    }
+  ]
+}

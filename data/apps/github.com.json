@@ -1,0 +1,25 @@
+{
+  "id": "github.com",
+  "name": "GitHub",
+  "aliases": ["gh", "github"],
+  "category": "web-platform",
+  "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "REST v3 + GraphQL v4，PAT/fine-grained token 授权" },
+    "mcp": { "available": true, "quality": "good", "detail": "官方 GitHub MCP server（含 PR/issue/repo 操作）" },
+    "cli": { "available": true, "quality": "excellent", "detail": "gh CLI，覆盖 PR/issue/actions/release" },
+    "dom": { "available": true, "quality": "good", "constraints": ["私有内容需登录态", "部分页面有反自动化"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["API 未认证限流 60 req/h/IP"],
+  "task_routing": {
+    "default": ["api", "mcp", "cli"],
+    "exceptions": [
+      { "task_type": "visual-verify", "use": ["dom", "gui"], "why": "PR diff 审查、仓库页面视觉检查需要渲染上下文" },
+      { "task_type": "login-gated", "use": ["api", "dom"], "why": "Settings 部分配置项仅在网页端暴露，其余走 API" }
+    ]
+  },
+  "notes": "token 只显一次；fine-grained PAT 建议按仓库最小授权",
+  "last_verified": "2026-11-27",
+  "source": "official-doc"
+}

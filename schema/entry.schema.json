@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interface Map Entry",
+  "description": "一个软件/平台在 agent 视角下的接口面清单与任务路由规则",
+  "type": "object",
+  "required": ["id", "name", "interfaces", "task_routing", "last_verified"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$",
+      "description": "唯一标识，推荐用域名或 slug，如 github.com、wechat-mp"
+    },
+    "name": { "type": "string", "description": "显示名" },
+    "aliases": {
+      "type": "array", "items": { "type": "string" },
+      "description": "检索别名（中文/旧名/俗称），如 ['微信公众号', 'mp platform']"
+    },
+    "category": {
+      "type": "string",
+      "description": "分类：web-platform / desktop-app / legacy-system / dev-tool 等"
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["normal", "sensitive", "risky"],
+      "description": "normal=常规自动化；sensitive=有风控需谨慎；risky=强烈建议人工"
+    },
+    "interfaces": {
+      "type": "object",
+      "description": "轴①：该软件暴露给 agent 的各接口面",
+      "properties": {
+        "api":    { "$ref": "#/$defs/iface" },
+        "mcp":    { "$ref": "#/$defs/iface" },
+        "cli":    { "$ref": "#/$defs/iface" },
+        "script": { "$ref": "#/$defs/iface" },
+        "file":   { "$ref": "#/$defs/iface" },
+        "dom":    { "$ref": "#/$defs/iface" },
+        "gui":    { "$ref": "#/$defs/iface" }
+      },
+      "additionalProperties": false
+    },
+    "constraints": {
+      "type": "array", "items": { "type": "string" },
+      "description": "全局约束，如 '登录墙' '反爬' '限流 60/h' '仅企业版'"
+    },
+    "task_routing": {
+      "type": "object",
+      "description": "轴②叠加：任务级覆盖规则",
+      "required": ["default"],
+      "properties": {
+        "default": {
+          "type": "array", "items": { "type": "string" },
+          "description": "默认接口偏好序，元素为 interfaces 的键，如 ['api','cli']"
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["task_type", "use"],
+            "properties": {
+              "task_type": { "type": "string", "description": "data/task-types.json 中的任务类型 id" },
+              "use": { "type": "array", "items": { "type": "string" } },
+              "why": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "notes": { "type": "string", "description": "实操经验备注" },
+    "last_verified": { "type": "string", "format": "date", "description": "最后核实日期 YYYY-MM-DD" },
+    "source": { "type": "string", "description": "核实方式：official-doc / community / hands-on" }
+  },
+  "$defs": {
+    "iface": {
+      "type": "object",
+      "required": ["available"],
+      "properties": {
+        "available": { "type": "boolean" },
+        "quality": { "type": "string", "enum": ["excellent", "good", "partial", "poor"] },
+        "detail": { "type": "string", "description": "具体工具/端点/认证方式" },
+        "constraints": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

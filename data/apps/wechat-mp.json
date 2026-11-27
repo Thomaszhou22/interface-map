@@ -1,0 +1,24 @@
+{
+  "id": "wechat-mp",
+  "name": "微信公众号平台",
+  "aliases": ["公众号", "weixin mp", "微信公众平台"],
+  "category": "web-platform",
+  "risk": "sensitive",
+  "interfaces": {
+    "api": { "available": true, "quality": "partial", "detail": "素材/用户/菜单有 API；群发接口新版受限" },
+    "mcp": { "available": false },
+    "cli": { "available": false },
+    "dom": { "available": true, "quality": "partial", "constraints": ["登录墙（扫码）", "异地登录会触发安全提示", "部分流程有人机校验"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["登录态有效期短", "发布流程基本只在网页端"],
+  "task_routing": {
+    "default": ["api"],
+    "exceptions": [
+      { "task_type": "content-publish", "use": ["dom"], "why": "图文编辑与发布的主流程在网页后台，需要持久化浏览器 profile 复用扫码登录态" }
+    ]
+  },
+  "notes": "典型登录墙案例：能用 API 的（素材、菜单、数据）全走 API；发布走带 profile 的浏览器自动化",
+  "last_verified": "2026-11-27",
+  "source": "hands-on"
+}

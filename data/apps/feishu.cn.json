@@ -1,0 +1,24 @@
+{
+  "id": "feishu.cn",
+  "name": "飞书 / Lark",
+  "aliases": ["lark", "飞书", "larksuite"],
+  "category": "web-platform",
+  "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "开放平台 API（消息/文档/多维表格/审批），tenant_access_token 授权" },
+    "mcp": { "available": true, "quality": "good", "detail": "官方及社区 MCP server（lark-mcp 等）" },
+    "cli": { "available": false },
+    "dom": { "available": true, "quality": "good", "constraints": ["登录墙", "网页端部分管理功能无 API"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["应用需在开放平台注册并授权"],
+  "task_routing": {
+    "default": ["api", "mcp"],
+    "exceptions": [
+      { "task_type": "login-gated", "use": ["dom"], "why": "管理后台部分设置（如组织安全策略）仅网页端暴露" }
+    ]
+  },
+  "notes": "发消息/读文档走 API；管理后台改动先查 API 文档再考虑浏览器",
+  "last_verified": "2026-11-27",
+  "source": "official-doc"
+}

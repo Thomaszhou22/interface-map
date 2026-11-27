@@ -1,0 +1,22 @@
+{
+  "id": "university-portal",
+  "name": "高校教务/内网系统（通用模式）",
+  "aliases": ["教务系统", "校园网", "portal", "内网系统"],
+  "category": "legacy-system",
+  "risk": "sensitive",
+  "interfaces": {
+    "api": { "available": false },
+    "mcp": { "available": false },
+    "cli": { "available": false },
+    "dom": { "available": true, "quality": "poor", "constraints": ["登录墙", "老 IE-only 页面可能需要特定内核", "会话短且脆弱"] },
+    "gui": { "available": true, "detail": "无障碍树缺失时纯像素操作" }
+  },
+  "constraints": ["验证码", "session 固定跳转链", "并发操作易互踢"],
+  "task_routing": {
+    "default": ["dom", "gui"],
+    "exceptions": []
+  },
+  "notes": "老旧系统标准打法：持久化浏览器 profile + 慢速 DOM 操作 + 每步等页面就绪；验证码环节留人工",
+  "last_verified": "2026-11-27",
+  "source": "community"
+}

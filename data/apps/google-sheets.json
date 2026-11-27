@@ -1,0 +1,24 @@
+{
+  "id": "google-sheets",
+  "name": "Google Sheets / Docs",
+  "aliases": ["sheets", "docs", "谷歌表格", "google docs"],
+  "category": "web-platform",
+  "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "Sheets/Docs API + Apps Script，service account 授权" },
+    "mcp": { "available": true, "quality": "partial" },
+    "cli": { "available": false },
+    "dom": { "available": true, "quality": "poor", "constraints": ["重 JS 应用，DOM 自动化脆弱"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["service account 需要分享文档给它"],
+  "task_routing": {
+    "default": ["api"],
+    "exceptions": [
+      { "task_type": "visual-layout", "use": ["gui", "api"], "why": "图表配色/排版在 API 上表达能力差，GUI 改完截图验证更直接" }
+    ]
+  },
+  "notes": "数据读写 100% 走 API；视觉呈现类调整才考虑 GUI",
+  "last_verified": "2026-11-27",
+  "source": "official-doc"
+}

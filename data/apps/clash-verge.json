@@ -1,0 +1,24 @@
+{
+  "id": "clash-verge",
+  "name": "Clash Verge（代理客户端）",
+  "aliases": ["clash", "clash verge rev", "代理工具"],
+  "category": "desktop-app",
+  "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "good", "detail": "本机 RESTful 控制端口（默认 127.0.0.1:9090，external-controller）" },
+    "file": { "available": true, "quality": "good", "detail": "YAML 配置 + profile 文件直改，重载生效" },
+    "cli": { "available": false },
+    "dom": { "available": false },
+    "gui": { "available": true }
+  },
+  "constraints": ["改配置需注意 TUN/服务权限"],
+  "task_routing": {
+    "default": ["file", "api"],
+    "exceptions": [
+      { "task_type": "visual-layout", "use": ["gui"], "why": "节点延迟对比、流量图表等可视化状态查看 GUI 更直观" }
+    ]
+  },
+  "notes": "典型『看起来只有 GUI 实则三层接口面』的桌面应用：配置文件 > REST 端口 > GUI",
+  "last_verified": "2026-11-27",
+  "source": "hands-on"
+}

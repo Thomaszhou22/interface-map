@@ -1,0 +1,25 @@
+{
+  "id": "figma.com",
+  "name": "Figma",
+  "aliases": ["figma"],
+  "category": "web-platform",
+  "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "partial", "detail": "REST API 以读取为主，写入能力有限（评论/发布）" },
+    "mcp": { "available": true, "quality": "partial" },
+    "cli": { "available": false },
+    "script": { "available": true, "quality": "good", "detail": "Figma 插件 API（沙箱内运行，可编程操作画布）" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["画布为 Canvas 渲染，DOM 自动化基本无效"] },
+    "gui": { "available": true, "quality": "good" }
+  },
+  "constraints": ["画布是 canvas，截图/坐标型 GUI 是唯一视觉操作面"],
+  "task_routing": {
+    "default": ["api", "script"],
+    "exceptions": [
+      { "task_type": "visual-layout", "use": ["gui", "script"], "why": "对齐/布局等视觉操作走 GUI 或插件脚本；REST API 写不了画布" }
+    ]
+  },
+  "notes": "批量导出/规范检查可写插件；纯视觉调整用 GUI + 截图验证",
+  "last_verified": "2026-11-27",
+  "source": "official-doc"
+}

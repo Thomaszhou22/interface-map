@@ -1,0 +1,26 @@
+{
+  "id": "adobe-photoshop",
+  "name": "Adobe Photoshop",
+  "aliases": ["photoshop", "ps"],
+  "category": "desktop-app",
+  "risk": "normal",
+  "interfaces": {
+    "api": { "available": false },
+    "mcp": { "available": false },
+    "cli": { "available": false },
+    "script": { "available": true, "quality": "good", "detail": "UXP 插件脚本 / ExtendScript / AppleScript(macOS)" },
+    "dom": { "available": false },
+    "gui": { "available": true, "detail": "无障碍树 + 像素操作兜底" }
+  },
+  "constraints": ["许可激活状态影响脚本执行"],
+  "task_routing": {
+    "default": ["script", "gui"],
+    "exceptions": [
+      { "task_type": "bulk-batch", "use": ["script"], "why": "批处理（缩放/水印/格式转换）脚本比 GUI 快几个数量级" },
+      { "task_type": "visual-layout", "use": ["gui"], "why": "笔刷/蒙版精细视觉操作 GUI 不可替代，截图循环验证" }
+    ]
+  },
+  "notes": "桌面软件但别急着点鼠标：先查脚本面（多数 Adobe 软件都有）",
+  "last_verified": "2026-11-27",
+  "source": "official-doc"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "bank-portal",
+  "name": "银行网银/支付平台（通用模式）",
+  "aliases": ["网银", "银行", "bank"],
+  "category": "legacy-system",
+  "risk": "risky",
+  "interfaces": {
+    "api": { "available": true, "quality": "partial", "detail": "仅官方开放 API（银企直连等），个人业务基本无 API" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["强反自动化：设备指纹/行为检测/U盾"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["自动化操作可能触发风控冻结", "转账类操作后果不可逆"],
+  "task_routing": {
+    "default": [],
+    "exceptions": []
+  },
+  "notes": "risk=risky：路由器对这类条目返回『建议人工』而不是接口链；查余额类只读操作可考虑官方 API",
+  "last_verified": "2026-11-27",
+  "source": "community"
+}

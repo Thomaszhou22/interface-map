@@ -1,0 +1,24 @@
+{
+  "id": "bilibili.com",
+  "name": "Bilibili",
+  "aliases": ["b站", "bili", "哔哩哔哩"],
+  "category": "web-platform",
+  "risk": "sensitive",
+  "interfaces": {
+    "api": { "available": true, "quality": "partial", "detail": "半官方 API（Web 端抓包接口），登录后 cookie 授权" },
+    "mcp": { "available": true, "quality": "partial", "detail": "社区 MCP server" },
+    "cli": { "available": true, "quality": "partial", "detail": "第三方工具（you-get/yt-dlp 等）覆盖下载" },
+    "dom": { "available": true, "quality": "good", "constraints": ["登录墙", "风控（wbi 签名/频率）"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["非官方接口随时可能变", "高频请求会触发风控"],
+  "task_routing": {
+    "default": ["api", "cli"],
+    "exceptions": [
+      { "task_type": "content-publish", "use": ["dom"], "why": "投稿/评论发布流程在网页端，带登录态浏览器操作" }
+    ]
+  },
+  "notes": "混合模式代表：读取走半官方 API，写入走登录态 DOM",
+  "last_verified": "2026-11-27",
+  "source": "community"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "vercel.com",
+  "name": "Vercel",
+  "aliases": ["vercel"],
+  "category": "web-platform",
+  "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "REST + CLI 底层同源" },
+    "cli": { "available": true, "quality": "excellent", "detail": "vercel CLI（deploy/alias/env/logs）" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["仪表盘重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": {
+    "default": ["cli", "api"],
+    "exceptions": [
+      { "task_type": "visual-verify", "use": ["dom", "gui"], "why": "仅部署结果页视觉检查需要浏览器" }
+    ]
+  },
+  "notes": "CLI 优先的标杆案例：几乎所有管理操作都有命令等价物",
+  "last_verified": "2026-11-27",
+  "source": "official-doc"
+}

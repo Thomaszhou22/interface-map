@@ -1,0 +1,24 @@
+{
+  "id": "web-frontend",
+  "name": "Web 前端项目（通用模式）",
+  "aliases": ["frontend", "前端", "网页项目", "web project"],
+  "category": "dev-pattern",
+  "risk": "normal",
+  "interfaces": {
+    "file": { "available": true, "quality": "excellent", "detail": "直接改源码（组件/样式/配置）" },
+    "cli": { "available": true, "quality": "excellent", "detail": "build/lint/test/dev server 均为命令" },
+    "dom": { "available": true, "quality": "excellent", "detail": "Playwright/Puppeteer 驱动 dev server 实例" },
+    "gui": { "available": true, "detail": "真实浏览器视觉检查" }
+  },
+  "constraints": [],
+  "task_routing": {
+    "default": ["file", "cli"],
+    "exceptions": [
+      { "task_type": "visual-layout", "use": ["file", "dom"], "why": "编辑走源码/DOM（精确且可 diff 回滚），验证必须走截图循环——改配色/布局看不见效果等于没改" },
+      { "task_type": "visual-verify", "use": ["dom", "gui"], "why": "最终视觉确认用真实浏览器截图" }
+    ]
+  },
+  "notes": "标准循环：改代码 → dev server 热更新 → Playwright 截图对比 → 迭代；比纯 GUI 点点点快一个数量级且可回滚",
+  "last_verified": "2026-11-27",
+  "source": "hands-on"
+}
