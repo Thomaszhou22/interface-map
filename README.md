@@ -95,7 +95,7 @@ node mcp/server.mjs   # stdio JSON-RPC，暴露 lookup_app / route 两个工具
 
 ## 现状与依据
 
-- 覆盖 **36 个种子条目**：国内平台（淘宝/抖音/小红书/知乎/微博/12306）、API 标杆（Stripe/Cloudflare/Shopify/Salesforce）、桌面软件（Photoshop/AutoCAD/Excel/Obsidian）、行业与政务（用友/政务申报）、移动端（Android/iOS）及通用模式（web-frontend/教务/网银）
+- 覆盖 **60 个条目**：编程工具链（GitLab/Gitee/npm/PyPI/cargo/Homebrew/GitHub Actions/Jenkins）、云平台（AWS/GCP/Azure/阿里云）、数据库与本地基础设施（MySQL/Postgres/MongoDB/Redis/Nginx/systemd）、Dev 协作（Jira/Linear/Supabase/Netlify/Firebase/HuggingFace）、国内平台（淘宝/抖音/小红书/12306）、桌面/行业/政务/移动端及通用模式（web-frontend/教务/网银）
 - **CI 保障**：每次 PR 跑结构校验 + 路由冒烟；每周一自动扫描过期条目并开 issue 催更新
 - 设计依据：aster 的 "terminal first, pixels last"、HybridCUA（arXiv 2609.38008）的任务级模态分布、GUI vs CLI 匹配基准（arXiv 2606.24551）、CUA-Universe（arXiv 2609.05374）
 - 新贡献者从 [ONBOARDING.md](ONBOARDING.md) 开始，5 分钟上手
