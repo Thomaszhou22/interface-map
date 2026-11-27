@@ -1,0 +1,14 @@
+{
+  "id": "postgres", "name": "PostgreSQL", "aliases": ["postgres", "pg", "postgresql"],
+  "category": "database", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "psql + pg_dump/pg_restore（含 COPY 高速导出导入）" },
+    "script": { "available": true, "quality": "excellent", "detail": "SQL 迁移文件（生态标准）" },
+    "file": { "available": true, "quality": "good", "detail": "postgresql.conf + dump 文件" },
+    "gui": { "available": true, "detail": "pgAdmin/DBeaver 可选" }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "script", "file"], "exceptions": [] },
+  "notes": "COPY 命令批量导入比任何 GUI 快几个数量级",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

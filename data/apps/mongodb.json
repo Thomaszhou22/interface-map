@@ -1,0 +1,14 @@
+{
+  "id": "mongodb", "name": "MongoDB", "aliases": ["mongo", "mongodb"],
+  "category": "database", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "mongosh（脚本化 JS 交互）+ mongodump/mongorestore" },
+    "script": { "available": true, "quality": "excellent", "detail": "JS 脚本（mongosh --file）" },
+    "file": { "available": true, "quality": "good", "detail": "JSON/ BSON dump + mongod.conf" },
+    "gui": { "available": true, "detail": "Compass 可选" }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "script", "file"], "exceptions": [] },
+  "notes": "mongosh 直接写 JS：对 agent 极友好",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

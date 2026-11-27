@@ -1,0 +1,13 @@
+{
+  "id": "crates.io", "name": "crates.io / cargo", "aliases": ["cargo", "rust 包管理", "crates"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "good", "detail": "crates.io API（元数据/下载统计）" },
+    "cli": { "available": true, "quality": "excellent", "detail": "cargo（build/publish/test 一体）" },
+    "file": { "available": true, "quality": "excellent", "detail": "Cargo.toml / Cargo.lock 直改" }
+  },
+  "constraints": ["publish 需 API token"],
+  "task_routing": { "default": ["cli", "api", "file"], "exceptions": [] },
+  "notes": "cargo 是 CLI 一体化典范：构建/测试/发布同一条命令体系",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

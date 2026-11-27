@@ -1,0 +1,16 @@
+{
+  "id": "homebrew", "name": "Homebrew（macOS 包管理）", "aliases": ["brew", "homebrew"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "brew（install/upgrade/services/tap）" },
+    "file": { "available": true, "quality": "good", "detail": "Formula/Cask ruby 文件（改后可本地构建；上游需 PR）" },
+    "api": { "available": false },
+    "gui": { "available": false }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "file"], "exceptions": [
+    { "task_type": "structured-edit", "use": ["cli"], "why": "安装/升级/启停服务全 CLI" }
+  ] },
+  "notes": "服务管理用 brew services；改 formula 上游走 GitHub PR（本质是 file+git）",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

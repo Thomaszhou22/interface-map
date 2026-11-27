@@ -1,0 +1,15 @@
+{
+  "id": "npm", "name": "npm registry", "aliases": ["npm", "node 包管理"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "registry REST（元数据/搜索）+ publish API" },
+    "cli": { "available": true, "quality": "excellent", "detail": "npm/yarn/pnpm（install/publish/login）" },
+    "file": { "available": true, "quality": "excellent", "detail": "package.json + lockfile 直改" }
+  },
+  "constraints": ["publish 需 2FA token"],
+  "task_routing": { "default": ["cli", "api", "file"], "exceptions": [
+    { "task_type": "bulk-batch", "use": ["cli", "file"], "why": "批量升级依赖改 lockfile + 一条 install 命令" }
+  ] },
+  "notes": "依赖变更走文件 + CLI；查询包信息走 API",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

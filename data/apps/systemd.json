@@ -1,0 +1,13 @@
+{
+  "id": "systemd", "name": "systemd（Linux 服务）", "aliases": ["systemd", "systemctl", "linux 服务"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "file": { "available": true, "quality": "excellent", "detail": "unit 文件（*.service 定声明式）" },
+    "cli": { "available": true, "quality": "excellent", "detail": "systemctl（start/enable/status）+ journalctl 日志" },
+    "gui": { "available": false }
+  },
+  "constraints": ["改 unit 后需 daemon-reload"],
+  "task_routing": { "default": ["file", "cli"], "exceptions": [] },
+  "notes": "声明式服务管理：写 unit 文件 → daemon-reload → enable --now",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

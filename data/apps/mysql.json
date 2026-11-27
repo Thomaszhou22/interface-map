@@ -1,0 +1,16 @@
+{
+  "id": "mysql", "name": "MySQL / MariaDB", "aliases": ["mysql", "mariadb", "mysql 数据库"],
+  "category": "database", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "mysql client（-e 执行 SQL/导出导入）" },
+    "script": { "available": true, "quality": "excellent", "detail": "SQL 脚本文件（迁移的标准形态）" },
+    "file": { "available": true, "quality": "good", "detail": "dump 文件/my.cnf 配置" },
+    "gui": { "available": true, "detail": "GUI 客户端可选（Workbench 等），非必需" }
+  },
+  "constraints": ["写操作注意备份"],
+  "task_routing": { "default": ["cli", "script", "file"], "exceptions": [
+    { "task_type": "bulk-batch", "use": ["cli", "script"], "why": "批量数据操作跑 SQL 脚本，别用 GUI 逐条" }
+  ] },
+  "notes": "数据库是『CLI/脚本即正道』的代表：迁移走 SQL 文件进版本库",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

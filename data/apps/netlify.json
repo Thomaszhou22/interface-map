@@ -1,0 +1,15 @@
+{
+  "id": "netlify", "name": "Netlify", "aliases": ["netlify"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "netlify CLI（deploy/dev/functions）" },
+    "api": { "available": true, "quality": "excellent", "detail": "REST API（站点/部署/函数）" },
+    "file": { "available": true, "quality": "good", "detail": "netlify.toml + git 直推部署" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["仪表盘重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "api", "file"], "exceptions": [] },
+  "notes": "git push 即部署（file 面）；CLI/API 全覆盖",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "redis", "name": "Redis / Valkey", "aliases": ["redis", "valkey", "缓存"],
+  "category": "database", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "redis-cli（含 --scan/--bigkeys 运维命令）" },
+    "file": { "available": true, "quality": "good", "detail": "redis.conf + RDB/AOF 文件" },
+    "gui": { "available": false }
+  },
+  "constraints": ["生产 FLUSH 类命令危险"],
+  "task_routing": { "default": ["cli", "file"], "exceptions": [] },
+  "notes": "纯内存 KV 的接口面就是协议+CLI；无 GUI 是常态",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aws", "name": "AWS", "aliases": ["aws", "amazon web services", "亚马逊云"],
+  "category": "cloud", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "全套服务 API + CloudFormation/Terraform 声明式" },
+    "cli": { "available": true, "quality": "excellent", "detail": "aws cli v2（全服务覆盖）+ awslocal" },
+    "mcp": { "available": true, "quality": "partial", "detail": "awslabs MCP servers" },
+    "file": { "available": true, "quality": "good", "detail": "IaC：CloudFormation/Terraform 文件" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["控制台重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["权限按 IAM 最小化"],
+  "task_routing": { "default": ["cli", "api", "file"], "exceptions": [] },
+  "notes": "云厂商 CLI 标杆：一切控制台操作皆有 CLI/API 等价物",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

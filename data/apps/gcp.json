@@ -1,0 +1,15 @@
+{
+  "id": "gcp", "name": "Google Cloud", "aliases": ["gcp", "google cloud", "谷歌云"],
+  "category": "cloud", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "全服务 API + Deployment Manager" },
+    "cli": { "available": true, "quality": "excellent", "detail": "gcloud（含 bq/gsutil/kubectl 组件体系）" },
+    "file": { "available": true, "quality": "good", "detail": "Terraform IaC" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["控制台重 JS", "国内访问受限"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "api", "file"], "exceptions": [] },
+  "notes": "gcloud 组件化设计：大数据(bq)/存储(gsutil)/容器(kubectl) 各有专属命令",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

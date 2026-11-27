@@ -1,0 +1,16 @@
+{
+  "id": "supabase", "name": "Supabase", "aliases": ["supabase"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "supabase CLI（迁移/类型生成/本地开发）" },
+    "api": { "available": true, "quality": "excellent", "detail": "PostgREST REST + 管理 API" },
+    "mcp": { "available": true, "quality": "partial", "detail": "官方 Supabase MCP" },
+    "file": { "available": true, "quality": "excellent", "detail": "SQL 迁移文件 + 配置（声明式）" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["仪表盘重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "file", "api"], "exceptions": [] },
+  "notes": "数据库变更走 SQL 迁移文件（可 diff 可回滚），别在仪表盘点表编辑器",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

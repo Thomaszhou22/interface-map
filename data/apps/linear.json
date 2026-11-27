@@ -1,0 +1,14 @@
+{
+  "id": "linear", "name": "Linear", "aliases": ["linear", "linear.app"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "GraphQL API（官方，API key）" },
+    "mcp": { "available": true, "quality": "good", "detail": "官方 Linear MCP server" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["登录墙", "重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["api", "mcp"], "exceptions": [] },
+  "notes": "现代 issue tracker 代表：API/MCP 优先设计",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

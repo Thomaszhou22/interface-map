@@ -1,0 +1,15 @@
+{
+  "id": "gitee.com", "name": "Gitee（码云）", "aliases": ["gitee", "码云"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "good", "detail": "OpenAPI v5（仓库/PR/issue），私人 token" },
+    "cli": { "available": false },
+    "file": { "available": true, "quality": "excellent", "detail": "git 仓库直推" },
+    "dom": { "available": true, "quality": "good", "constraints": ["登录墙", "部分页面有验证码"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["API 速率限制较严"],
+  "task_routing": { "default": ["api", "file"], "exceptions": [] },
+  "notes": "国内镜像/仓库操作走 API + git；无官方 CLI",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "firebase", "name": "Firebase", "aliases": ["firebase", "谷歌 firebase"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "cli": { "available": true, "quality": "excellent", "detail": "firebase CLI（部署/模拟器/权限规则部署）" },
+    "api": { "available": true, "quality": "good", "detail": "Admin SDK + REST（RTDB/Firestore）" },
+    "file": { "available": true, "quality": "excellent", "detail": "firebase.json + rules 文件（声明式）" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["控制台重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "file", "api"], "exceptions": [
+    { "task_type": "visual-verify", "use": ["dom"], "why": "控制台的实时数据库/用户数据浏览有视觉便利" }
+  ] },
+  "notes": "firebase emulators 本地全栈模拟是开发体验亮点",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

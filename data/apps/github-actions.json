@@ -1,0 +1,13 @@
+{
+  "id": "github-actions", "name": "GitHub Actions（CI/CD）", "aliases": ["actions", "gh actions", "github ci"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "file": { "available": true, "quality": "excellent", "detail": ".github/workflows/*.yaml 直改即生效" },
+    "cli": { "available": true, "quality": "excellent", "detail": "gh run watch/list/rerun + act（本地跑）" },
+    "api": { "available": true, "quality": "good", "detail": "Actions REST API（触发/日志/构件）" }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["file", "cli", "api"], "exceptions": [] },
+  "notes": "声明式 CI 典范：改 yaml → git push → 触发；本地预演用 act",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

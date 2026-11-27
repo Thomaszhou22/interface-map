@@ -1,0 +1,17 @@
+{
+  "id": "jenkins", "name": "Jenkins", "aliases": ["jenkins", "ci 服务器"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "good", "detail": "REST API（job 触发/状态/构件）+ CLI jar" },
+    "script": { "available": true, "quality": "excellent", "detail": "Jenkinsfile/Groovy pipeline 即代码" },
+    "file": { "available": true, "quality": "excellent", "detail": "pipeline 脚本进仓库" },
+    "dom": { "available": true, "quality": "good", "constraints": ["登录墙", "CSRF crumb"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["老版本插件差异大"],
+  "task_routing": { "default": ["script", "file", "api"], "exceptions": [
+    { "task_type": "visual-verify", "use": ["dom", "gui"], "why": "构建控制台/测试报告可视化排查" }
+  ] },
+  "notes": "Pipeline as code 是正道；界面触发是兜底",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

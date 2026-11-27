@@ -1,0 +1,15 @@
+{
+  "id": "azure", "name": "Microsoft Azure", "aliases": ["azure", "az", "微软云"],
+  "category": "cloud", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "ARM REST API + Bicep 声明式" },
+    "cli": { "available": true, "quality": "excellent", "detail": "az cli（含 kubectl/az webapp 等扩展体系）" },
+    "file": { "available": true, "quality": "good", "detail": "Bicep/Terraform IaC" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["门户重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "api", "file"], "exceptions": [] },
+  "notes": "az cli 的 az find / 扩展体系对 agent 友好",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

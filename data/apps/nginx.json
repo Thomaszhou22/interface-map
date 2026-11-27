@@ -1,0 +1,13 @@
+{
+  "id": "nginx", "name": "Nginx / OpenResty", "aliases": ["nginx", "openresty", "反向代理"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "file": { "available": true, "quality": "excellent", "detail": "nginx.conf + conf.d（声明式配置即接口）" },
+    "cli": { "available": true, "quality": "excellent", "detail": "nginx -t 校验 / -s reload 热加载" },
+    "gui": { "available": false }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["file", "cli"], "exceptions": [] },
+  "notes": "file-first 典范：配置就是接口。标准循环：改 conf → nginx -t → reload",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

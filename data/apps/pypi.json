@@ -1,0 +1,13 @@
+{
+  "id": "pypi", "name": "PyPI / pip", "aliases": ["pypi", "pip", "python 包管理"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "pypi.org JSON API（无认证读）+ upload API（twine）" },
+    "cli": { "available": true, "quality": "excellent", "detail": "pip install / uv / twine upload" },
+    "file": { "available": true, "quality": "excellent", "detail": "pyproject.toml / requirements.txt 直改" }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["cli", "api", "file"], "exceptions": [] },
+  "notes": "2026 推荐用 uv（比 pip 快一个数量级）",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

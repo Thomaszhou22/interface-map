@@ -1,0 +1,18 @@
+{
+  "id": "gitlab.com", "name": "GitLab（含 self-hosted）", "aliases": ["gitlab"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "REST v4 + GraphQL，PAT token" },
+    "mcp": { "available": true, "quality": "partial", "detail": "社区 MCP server" },
+    "cli": { "available": true, "quality": "excellent", "detail": "glab（官方 CLI）" },
+    "file": { "available": true, "quality": "excellent", "detail": ".gitlab-ci.yml + 仓库文件" },
+    "dom": { "available": true, "quality": "good", "constraints": ["私有需登录态"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["api", "cli", "file"], "exceptions": [
+    { "task_type": "visual-verify", "use": ["dom", "gui"], "why": "MR diff 审查需要视觉上下文" }
+  ] },
+  "notes": "CI 配置走文件直改 + git push 即触发；管理操作 glab/API 全覆盖",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

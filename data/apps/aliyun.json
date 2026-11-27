@@ -1,0 +1,15 @@
+{
+  "id": "aliyun", "name": "阿里云", "aliases": ["aliyun", "阿里云", "alibaba cloud"],
+  "category": "cloud", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "全线 OpenAPI（含 POP 签名）+ Terraform provider" },
+    "cli": { "available": true, "quality": "good", "detail": "aliyun cli（OpenAPI 全线覆盖）" },
+    "file": { "available": true, "quality": "good", "detail": "Terraform/Ros IaC" },
+    "dom": { "available": true, "quality": "poor", "constraints": ["控制台重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["子账号 RAM 最小授权"],
+  "task_routing": { "default": ["cli", "api", "file"], "exceptions": [] },
+  "notes": "国内云代表：OpenAPI 文档完整，控制台操作基本都有 API 等价",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

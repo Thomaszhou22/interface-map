@@ -1,0 +1,17 @@
+{
+  "id": "jira", "name": "Jira", "aliases": ["jira", "atlassian"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "REST v3（issue/搜索/看板），API token" },
+    "mcp": { "available": true, "quality": "partial", "detail": "Atlassian 官方 MCP server" },
+    "cli": { "available": false },
+    "dom": { "available": true, "quality": "poor", "constraints": ["登录墙", "界面重 JS"] },
+    "gui": { "available": true }
+  },
+  "constraints": [],
+  "task_routing": { "default": ["api", "mcp"], "exceptions": [
+    { "task_type": "visual-verify", "use": ["dom", "gui"], "why": "看板/燃尽图等可视化报表走浏览器" }
+  ] },
+  "notes": "issue 增删改查 API 完备；无官方 CLI 是少数派",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}

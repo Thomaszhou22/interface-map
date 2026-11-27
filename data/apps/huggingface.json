@@ -1,0 +1,17 @@
+{
+  "id": "huggingface", "name": "Hugging Face", "aliases": ["huggingface", "hf", "transformers"],
+  "category": "dev-tool", "risk": "normal",
+  "interfaces": {
+    "api": { "available": true, "quality": "excellent", "detail": "Hub API（模型/数据集检索下载）+ Inference API" },
+    "cli": { "available": true, "quality": "good", "detail": "huggingface-cli（下载/上传模型）" },
+    "mcp": { "available": true, "quality": "partial", "detail": "官方 HF MCP server" },
+    "dom": { "available": true, "quality": "good", "constraints": ["部分模型页需登录"] },
+    "gui": { "available": true }
+  },
+  "constraints": ["私有模型需 token"],
+  "task_routing": { "default": ["api", "cli", "mcp"], "exceptions": [
+    { "task_type": "data-retrieval", "use": ["api", "dom"], "why": "模型卡/社区讨论检索 API 优先，可视化对比走网页" }
+  ] },
+  "notes": "模型仓库 = git 仓库（file 面也成立）；大文件走 cli 的分块下载",
+  "last_verified": "2026-11-27", "source": "official-doc"
+}
